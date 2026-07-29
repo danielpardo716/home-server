@@ -9,6 +9,11 @@ services:
       - TZ=America/New_York
     volumes:
       - ./config:/config
+      - /dev:/dev
+    ports:
+      - "8123:8123"
+    devices:
+      - /dev/ttyUSB0:/dev/ttyUSB0
 
 networks:
   default:
