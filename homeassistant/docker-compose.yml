@@ -1,7 +1,7 @@
 services:
-  homeassistant:
+  home-assistant:
     image: ghcr.io/home-assistant/home-assistant:stable
-    container_name: homeassistant
+    container_name: home-assistant
     restart: unless-stopped
     privileged: true
     network_mode: host
@@ -9,6 +9,16 @@ services:
       - TZ=America/New_York
     volumes:
       - ./config:/config
+
+  music-assistant:
+    image: ghcr.io/music-assistant/server:latest
+    container_name: music-assistant
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ${USERDIR:-$HOME}/docker/music-assistant-server/data:/data/
+    environment:
+      - LOG_LEVEL=info
 
 networks:
   default:
