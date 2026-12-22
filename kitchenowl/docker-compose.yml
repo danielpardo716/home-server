@@ -1,0 +1,14 @@
+services:
+  back:
+    image: tombursch/kitchenowl:latest
+    restart: unless-stopped
+    ports:
+      - "80:8080"
+    environment:
+      JWT_SECRET_KEY: $SECRET_KEY
+      JWT_REFRESH_TOKEN_EXPIRES: 90
+    volumes:
+      - kitchenowl_data:/data
+
+volumes:
+  kitchenowl_data:

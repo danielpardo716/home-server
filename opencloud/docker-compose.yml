@@ -1,0 +1,25 @@
+services:
+  opencloud:
+    image: opencloudeu/opencloud-rolling:latest
+    container_name: opencloud
+    restart: unless-stopped
+    entrypoint:
+      - /bin/sh
+    command:
+      - -c
+      - "opencloud init || true; opencloud server"
+    ports:
+      - "9200:9200"
+    environment:
+      IDM_ADMIN_PASSWORD: $ADMIN_PASSWORD
+      # Change to your mini PC's actual IP address (e.g., https://192.168.1.50:9200)
+      OC_URL: http://$SERVER_URL:9200
+      PROXY_HTTP_ADDR: 0.0.0.0:9200
+      OC_INSECURE: "true"
+    volumes:
+      - opencloud-config:/etc/opencloud
+      - opencloud-data:/var/lib/opencloud
+
+volumes:
+  opencloud-config: null
+  opencloud-data: null
